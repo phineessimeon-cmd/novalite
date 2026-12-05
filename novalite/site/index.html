@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101520">
+  <meta name="description" content="NovaLite Play — une bibliothèque de jeux PC avec profils, jaquettes et lancement via Steam.">
+  <title>NovaLite Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <section class="splash" id="splash" aria-label="Démarrage de NovaLite Play">
+    <div class="splash-content"><span class="splash-orbit orbit-one"></span><span class="splash-orbit orbit-two"></span><img src="assets/playstation-logo.png" alt="Logo PlayStation" class="splash-logo"><div class="splash-name">NOVA<span>LITE</span></div><div class="splash-subtitle">PLAY / GAME LIBRARY</div><div class="boot-line"><i></i></div></div>
+    <span class="splash-foot">APPUIE SUR UNE TOUCHE POUR CONTINUER</span>
+  </section>
+
+  <section class="profile-screen hidden" id="profile-screen" aria-labelledby="profile-title">
+    <div class="profile-top"><a class="mini-brand" href="#"><img src="assets/playstation-logo.png" alt=""><span>NOVALITE <b>PLAY</b></span></a><span class="profile-top-right"><i></i> STOCKAGE LOCAL</span></div>
+    <div class="profile-center"><span class="eyebrow">SESSION LOCALE · CHOIX DU JOUEUR</span><h1 id="profile-title">Qui joue aujourd’hui ?</h1><p>Choisis un profil pour ouvrir sa bibliothèque.</p>
+      <div class="profiles" id="profiles"></div>
+      <button class="add-profile" id="open-profile-form"><span>＋</span> Ajouter un profil</button>
+      <form class="profile-form hidden" id="profile-form"><label for="profile-name">Nom du nouveau profil</label><div><input id="profile-name" maxlength="20" placeholder="Ex. Alex" required><button type="submit">Créer</button></div></form>
+      <p class="profile-note">Les profils sont enregistrés sur cet appareil. Aucun mot de passe ni donnée de compte Steam n’est demandé.</p>
+    </div>
+    <div class="profile-footer"><span>◉ &nbsp; NOVALITE PLAY</span><span>VERSION 1.0 · PC</span></div>
+  </section>
+
+  <div class="app-shell hidden" id="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home"><img src="assets/playstation-logo.png" alt="" class="brand-symbol"><span>NOVALITE <b>PLAY</b><small>PC GAME LIBRARY</small></span></a>
+      <nav><a class="active" href="#home">Jeux</a><a href="#library">Bibliothèque</a></nav>
+      <button class="profile-switch" id="switch-profile"><span class="avatar-small" id="active-avatar">A</span><span id="active-profile-name">Joueur</span><b>⌄</b></button>
+    </header>
+
+    <main id="home">
+      <section class="welcome-row"><div><span class="eyebrow">BON RETOUR, <b id="welcome-name">JOUEUR</b></span><h1>À quoi tu joues ?</h1></div><div class="clock" id="clock">--:--</div></section>
+      <section class="spotlight empty-spotlight" id="spotlight">
+        <div class="spotlight-image" id="spotlight-image"></div><div class="spotlight-shade"></div>
+        <div class="spotlight-content" id="spotlight-empty"><span class="eyebrow">TA COLLECTION COMMENCE ICI</span><h2>Ajoute ton premier jeu</h2><p>Ajoute son nom, son AppID et son image pour créer une tuile dans ta bibliothèque.</p><button class="primary-button" id="spotlight-add">＋ Ajouter un jeu</button></div>
+        <div class="spotlight-content hidden" id="spotlight-game"><span class="eyebrow">SÉLECTION DU JOUR · <b id="spotlight-appid"></b></span><h2 id="spotlight-title"></h2><p>Prêt à reprendre ta partie ? Lance le jeu avec Steam.</p><a class="primary-button play-feature" id="spotlight-play" href="#">▶ &nbsp; Jouer avec Steam</a></div>
+        <div class="spotlight-dots" aria-hidden="true"><i class="selected"></i><i></i><i></i><i></i></div>
+      </section>
+
+      <section class="library-section" id="library">
+        <div class="library-heading"><div><span class="eyebrow">TA COLLECTION</span><h2>Bibliothèque de jeux</h2></div><div class="library-tools"><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Rechercher" aria-label="Rechercher un jeu"></label><button class="icon-button" id="add-game" aria-label="Ajouter un jeu" title="Ajouter un jeu">＋</button><button class="icon-button" id="export-library" aria-label="Exporter la bibliothèque" title="Exporter une copie">⇩</button></div></div>
+        <div class="game-row" id="game-grid"></div>
+        <div class="empty-library hidden" id="empty-library"><span>⌕</span><p>Aucun jeu ne correspond à ta recherche.</p></div>
+      </section>
+
+      <section class="help-strip"><span class="help-mark">i</span><p><b>Les jeux restent sur ton PC.</b> NovaLite Play garde les profils et les images dans ce navigateur. Le bouton Jouer demande à Steam d’ouvrir le jeu avec ton compte.</p><a href="https://store.steampowered.com/" target="_blank" rel="noreferrer">Steam Store ↗</a></section>
+    </main>
+    <footer><span>NOVALITE PLAY · BIBLIOTHÈQUE LOCALE</span><span>LES FICHIERS DE JEU NE SONT PAS STOCKÉS SUR LE SITE</span><a href="novalite-builder.html">NOVA OS BUILDER ↗</a></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <form class="game-modal" id="game-form">
+      <div class="modal-heading"><div><span class="eyebrow">NOUVELLE TUILE</span><h2 id="modal-title">Ajouter un jeu</h2></div><button class="modal-close" type="button" id="close-modal" aria-label="Fermer">×</button></div>
+      <p class="modal-intro">Remplis les trois cases et ajoute une image. Il faut les trois pour enregistrer le jeu.</p>
+      <label for="game-name">01 · Nom du jeu <em>*</em></label><input id="game-name" maxlength="60" placeholder="Ex. Ratchet & Clank" required>
+      <label for="game-appid">02 · Steam AppID <em>*</em></label><input id="game-appid" inputmode="numeric" pattern="[0-9]{1,12}" maxlength="12" placeholder="Ex. 1895880" required>
+      <label for="game-image">03 · Logo ou image du jeu <em>*</em></label>
+      <label class="file-drop" for="game-image"><input id="game-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><img id="image-preview" alt="Aperçu de l’image choisie" class="hidden"><span id="file-prompt"><b>＋</b> Choisir une image <small>PNG, JPG, WEBP ou GIF · 8 Mo max</small></span></label>
+      <p class="form-error hidden" id="form-error" role="alert"></p>
+      <div class="modal-actions"><button class="cancel-button" type="button" id="cancel-modal">Annuler</button><button class="save-button" type="submit">Ajouter à ma bibliothèque <span>↗</span></button></div>
+    </form>
+  </div>
+  <p class="toast hidden" id="toast" role="status"></p>
+  <script src="library.js"></script>
+</body>
+</html>

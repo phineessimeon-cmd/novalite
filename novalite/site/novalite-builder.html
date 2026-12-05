@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="Configure ton système NovaLite et prépare un profil pour compiler une ISO Live Debian légère.">
+  <title>NovaLite — Générateur de système</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="NovaLite accueil"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">LITE</span><small>LIVE SYSTEM BUILDER</small></span></a>
+    <nav aria-label="Navigation"><a class="nav-active" href="#builder">Générateur</a><a href="#how">Comment ça marche</a></nav>
+    <div class="status"><span class="pulse"></span> BUILDER LOCAL <span class="status-sep">/</span> PRÊT</div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="builder">
+      <div class="eyebrow"><span class="eyebrow-line"></span> TON PC, UNE NOUVELLE VIE <span class="eyebrow-line"></span></div>
+      <h1>Crée ton système.<br><span>Lance ta version.</span></h1>
+      <p>Configure une image Live légère pour essayer Linux depuis une clé USB, sans toucher à Windows.</p>
+      <div class="hero-tags"><span><i>01</i> Choisis ton profil</span><b></b><span><i>02</i> Génère la config</span><b></b><span><i>03</i> Compile l’ISO</span></div>
+    </section>
+
+    <section class="workbench" aria-label="Configuration NovaLite">
+      <div class="form-column">
+        <div class="section-heading"><div><span class="section-index">01 / CONFIGURATION</span><h2>Ton NovaLite</h2></div><span class="required-note">* REQUIS</span></div>
+        <form id="builder-form">
+          <label class="field-label" for="system-name">Nom de ta version <span>*</span></label>
+          <div class="input-wrap name-wrap"><span class="input-prefix">NOVA /</span><input id="system-name" name="systemName" value="NovaLite" maxlength="28" autocomplete="off" required><span class="input-hint">jusqu’à 28 caractères</span></div>
+
+          <div class="field-grid">
+            <div><label class="field-label" for="architecture">Architecture <span>*</span></label><div class="select-wrap"><select id="architecture"><option value="amd64">64 bits (amd64)</option></select><span class="select-arrow">⌄</span></div><p class="hint-text">Le prototype actuel cible les processeurs 64 bits.</p></div>
+            <div><label class="field-label" for="memory">Mémoire vive <span>*</span></label><div class="select-wrap"><select id="memory"><option value="2">2 Go ou moins</option><option value="4" selected>4 Go</option><option value="8">8 Go</option><option value="16">16 Go ou plus</option></select><span class="select-arrow">⌄</span></div><p class="hint-text">Aide à choisir une installation adaptée.</p></div>
+          </div>
+
+          <div class="field-grid">
+            <div><label class="field-label" for="desktop">Bureau</label><div class="select-wrap"><select id="desktop"><option value="xfce" selected>XFCE <span>· équilibré</span></option><option value="lxqt">LXQt · plus léger</option></select><span class="select-arrow">⌄</span></div></div>
+            <div><label class="field-label" for="graphics">Carte graphique</label><div class="select-wrap"><select id="graphics"><option value="unknown">Je ne sais pas</option><option value="intel">Intel intégrée</option><option value="amd">AMD Radeon</option><option value="nvidia">NVIDIA</option></select><span class="select-arrow">⌄</span></div></div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="section-heading compact"><div><span class="section-index">02 / LOGICIELS</span><h2>Dans ton système</h2></div><span class="optional-note">À LA CARTE</span></div>
+          <div class="feature-list">
+            <label class="feature"><span class="feature-icon browser-icon">◎</span><span class="feature-copy"><strong>Navigateur web</strong><small>Firefox ESR</small></span><input type="checkbox" id="browser" checked><span class="toggle"></span></label>
+            <label class="feature"><span class="feature-icon game-icon">⌘</span><span class="feature-copy"><strong>Base pour Minecraft</strong><small>Java et pilotes graphiques libres</small></span><input type="checkbox" id="gaming" checked><span class="toggle"></span></label>
+            <label class="feature"><span class="feature-icon wifi-icon">⌁</span><span class="feature-copy"><strong>Firmwares Wi-Fi courants</strong><small>Intel, Realtek, Broadcom, Atheros</small></span><input type="checkbox" id="firmware" checked><span class="toggle"></span></label>
+          </div>
+          <div class="notice"><span class="notice-mark">i</span><span>Les pilotes NVIDIA propriétaires dépendent du modèle précis de la carte. Ils ne sont pas ajoutés automatiquement.</span></div>
+        </form>
+      </div>
+
+      <aside class="preview-column">
+        <div class="preview-top"><div><span class="section-index">APERÇU EN DIRECT</span><h2>Ton build</h2></div><span class="live-badge"><span></span> LIVE</span></div>
+        <div class="preview-card">
+          <div class="preview-art"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-core">N</div><div class="art-caption">DEBIAN / LIVE</div><span class="art-chip">13 · TRIXIE</span></div>
+          <div class="preview-info"><span class="section-index">NOM DU SYSTÈME</span><h3 id="preview-name">NovaLite</h3><div class="preview-meta"><span id="preview-desktop">XFCE</span><span class="meta-dot"></span><span>64-BIT</span><span class="meta-dot"></span><span>LIVE ISO</span></div></div>
+          <div class="build-stats"><div><span>BASE SYSTÈME</span><strong>Debian 13</strong></div><div><span>BUREAU</span><strong id="preview-desktop-2">XFCE</strong></div><div><span>RAM CIBLE</span><strong id="preview-memory">4 Go</strong></div></div>
+          <div class="package-count"><span>COMPOSANTS SÉLECTIONNÉS</span><strong id="package-count">—</strong></div>
+        </div>
+        <div class="actions"><button class="generate-btn" id="generate" type="button"><span>Générer mon profil</span><span class="button-arrow">↗</span></button><p>Gratuit · Le profil est préparé directement dans ton navigateur.</p></div>
+      </aside>
+    </section>
+
+    <section class="result-panel hidden" id="result" aria-live="polite">
+      <div class="result-heading"><div><span class="section-index">03 / PROFIL PRÊT</span><h2>Ta configuration est générée.</h2><p id="result-summary">Télécharge ta liste de paquets et utilise le guide pour lancer la compilation.</p></div><button class="close-result" id="close-result" aria-label="Fermer">×</button></div>
+      <div class="result-grid"><div class="result-file"><div class="file-top"><span class="file-type">TXT</span><span class="file-size">LISTE DE PAQUETS</span></div><div class="file-name">novalite.list.chroot</div><button class="text-button" id="download-list">↓ Télécharger la liste</button></div><div class="result-file"><div class="file-top"><span class="file-type command-type">CLI</span><span class="file-size">PROCHAINE ÉTAPE</span></div><div class="file-name">Compiler avec GitHub Actions</div><a class="text-button" href="../README.md" target="_blank" rel="noreferrer">↗ Ouvrir le guide</a></div></div>
+      <div class="command-box"><span class="section-index">APERÇU DE LA COMMANDE DE BUILD</span><code id="command-preview"></code><button id="copy-command" class="copy-button" type="button">Copier</button></div>
+    </section>
+
+    <section class="how" id="how"><div class="how-title"><span class="section-index">SIMPLE COMME ÇA</span><h2>Du réglage à la clé USB.</h2></div><div class="steps"><article><span class="step-number">01</span><h3>Choisis tes options</h3><p>Indique la mémoire du PC et les composants que tu veux inclure.</p></article><article><span class="step-number">02</span><h3>Récupère ton profil</h3><p>Le site prépare une liste de paquets à intégrer au projet NovaLite.</p></article><article><span class="step-number">03</span><h3>Compile et essaie</h3><p>Lance le workflow GitHub, puis démarre sur la clé en mode Live.</p></article></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">LITE</span><small>FAIT POUR DONNER UNE SECONDE VIE AUX PC</small></span></a><span>PROJET PERSONNEL · VERSION 0.1</span><a href="../README.md">GUIDE DU PROJET ↗</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

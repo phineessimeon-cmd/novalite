@@ -1,0 +1,38 @@
+# Bureau léger et session Live
+task-xfce-desktop
+lightdm
+xfce4-goodies
+thunar
+network-manager
+network-manager-gnome
+pipewire-audio
+wireplumber
+sudo
+policykit-1
+udisks2
+gvfs
+
+# Firmwares non libres pour prendre en charge davantage de cartes réseau
+firmware-linux
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-misc-nonfree
+intel-microcode
+
+# Affichage, polices et thème
+xserver-xorg
+mesa-utils
+mesa-vulkan-drivers
+fonts-noto
+fonts-noto-color-emoji
+greybird-gtk-theme
+papirus-icon-theme
+
+# Applications utiles et base Java pour les lanceurs Minecraft
+firefox-esr
+file-roller
+mousepad
+default-jre

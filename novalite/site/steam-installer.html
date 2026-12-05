@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c13">
+  <meta name="description" content="Entre un AppID Steam pour ouvrir la fiche officielle ou demander l'installation par le client Steam.">
+  <title>Nova GameDock — Installateur Steam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="steam.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Nova GameDock accueil"><span class="brand-icon">N</span><span>NOVA<span class="brand-cyan"> / GAME DOCK</span><small>OFFICIAL STEAM HANDOFF</small></span></a>
+    <nav><a class="active" href="#generator">Générateur</a><a href="#how">Aide</a></nav>
+    <div class="connection"><span></span> CLIENT STEAM <b>·</b> PRÊT</div>
+  </header>
+
+  <main>
+    <section class="hero" id="generator">
+      <div class="eyebrow"><span></span> UN APPID, DIRECTEMENT DANS STEAM <span></span></div>
+      <h1>Ton prochain jeu.<br><em>Un clic plus près.</em></h1>
+      <p>Entre l’identifiant Steam pour ouvrir sa page officielle ou demander au client Steam de l’installer.</p>
+      <div class="hero-note"><span class="check">✓</span> Installation gérée par Steam et ton compte</div>
+    </section>
+
+    <section class="panel" aria-label="Ouvrir un jeu Steam">
+      <div class="panel-main">
+        <div class="panel-title"><div><span class="overline">01 / IDENTIFIANT DU JEU</span><h2>Quel jeu tu cherches ?</h2></div><span class="tag">APPID LOOKUP</span></div>
+        <form id="appid-form">
+          <label for="appid">Steam AppID</label>
+          <div class="appid-box"><span class="hash">#</span><input id="appid" name="appid" type="text" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{1,12}" placeholder="Exemple : 730" required><span class="field-hint">ID numérique</span></div>
+          <p class="help">Tu peux trouver l’AppID dans l’adresse de la page du jeu sur le Steam Store.</p>
+          <button class="lookup-btn" type="submit"><span>Préparer les liens</span><b>↗</b></button>
+        </form>
+        <div class="security-note"><span class="shield">✓</span><span>Le téléchargement passe par l’application officielle Steam. Le compte connecté doit avoir accès au jeu.</span></div>
+      </div>
+
+      <aside class="preview">
+        <div class="preview-head"><div><span class="overline">02 / ACTIONS OFFICIELLES</span><h2>Prêt quand tu l’es</h2></div><span class="live"><i></i> LIEN DIRECT</span></div>
+        <div class="game-card">
+          <div class="art"><div class="art-grid"></div><div class="rings ring-one"></div><div class="rings ring-two"></div><div class="steam-shape">S</div><span class="art-label">STEAM APP</span><span class="art-number" id="art-id">ID / —</span></div>
+          <div class="game-info"><span class="overline">JEU SÉLECTIONNÉ</span><h3 id="game-title">Entre un AppID</h3><div class="meta"><span id="game-meta">La page officielle sera générée ici</span></div></div>
+          <div class="game-id-row"><span>APPID</span><strong id="game-id">—</strong></div>
+          <div class="game-actions">
+            <a class="steam-btn disabled" id="install-link" href="#" aria-disabled="true"><span class="steam-logo">S</span> Ouvrir l’installation dans Steam <b>↗</b></a>
+            <a class="store-btn disabled" id="store-link" href="#" target="_blank" rel="noreferrer" aria-disabled="true">Voir la page officielle du Store <b>↗</b></a>
+          </div>
+        </div>
+        <p class="preview-foot">Le site ne télécharge ni n’héberge les fichiers du jeu.</p>
+      </aside>
+    </section>
+
+    <section class="result hidden" id="result" aria-live="polite">
+      <div class="result-symbol">✓</div><div class="result-copy"><span class="overline">LIENS PRÊTS</span><h2>AppID <span id="result-id"></span></h2><p>Steam ouvrira la fenêtre officielle. Si tu ne possèdes pas le jeu, visite sa page Store pour voir les options d’accès.</p></div><button class="copy-btn" id="copy-link" type="button">Copier le lien Store</button>
+    </section>
+
+    <section class="how" id="how">
+      <div class="how-heading"><span class="overline">COMMENT ÇA MARCHE</span><h2>Simple. Officiel. Direct.</h2></div>
+      <div class="steps"><article><span>01</span><div><h3>Entre l’AppID</h3><p>Colle l’identifiant numérique de la page Steam du jeu.</p></div></article><article><span>02</span><div><h3>Choisis une action</h3><p>Ouvre la fiche officielle ou passe la demande au client Steam.</p></div></article><article><span>03</span><div><h3>Steam vérifie ton compte</h3><p>Le client Steam gère l’accès et le téléchargement du jeu.</p></div></article></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-icon">N</span><span>NOVA<span class="brand-cyan"> / GAME DOCK</span><small>UN RACCOURCI VERS STEAM</small></span></a><span>OUTIL NON AFFILIÉ À VALVE</span><a href="novalite-builder.html">NOVA OS BUILDER ↗</a></footer>
+  <script src="steam.js"></script>
+</body>
+</html>
